@@ -1,0 +1,25 @@
+<!-- views/index.ejs - الصفحة الرئيسية للمتجر -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>متجر الأناقة</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>متجر الأناقة</h1>
+    <p>أفضل الملابس بأفضل الأسعار</p>
+  </header>
+  <main class="grid">
+    <% products.forEach(function(p) { %>
+      <a class="card" href="/product/<%= p.id %>">
+        <img src="<%= p.image %>" alt="<%= p.name %>">
+        <h2><%= p.name %></h2>
+        <span class="price"><%= p.price %></span>
+      </a>
+    <% }); %>
+  </main>
+</body>
+</html>

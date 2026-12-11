@@ -1,0 +1,45 @@
+<!-- views/product.ejs - صفحة المنتج والتعليقات -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= product.name %> - متجر الأناقة</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <a href="/">← رجوع للمتجر</a>
+    <h1><%= product.name %></h1>
+  </header>
+  <main>
+    <div class="product">
+      <img src="<%= product.image %>" alt="<%= product.name %>">
+      <div>
+        <h2><%= product.name %></h2>
+        <p class="price"><%= product.price %></p>
+        <p><%= product.description %></p>
+      </div>
+    </div>
+
+    <section class="comments">
+      <h3>التعليقات</h3>
+
+      <!-- عرض التعليقات - هنا تُنفَّذ الثغرة: <%= %> يطبع HTML خام -->
+      <% comments.forEach(function(c) { %>
+        <div class="comment">
+          <strong><%= c.name %></strong>
+          <p><%- c.body %></p>   <!-- <%- %> = طباعة غير معقّمة = Stored XSS -->
+        </div>
+      <% }); %>
+
+      <!-- نموذج إضافة تعليق -->
+      <form method="POST" action="/comment/<%= product.id %>">
+        <input name="name" placeholder="اسمك" required>
+        <textarea name="body" placeholder="اكتب تعليقك..." required></textarea>
+        <button type="submit">إرسال</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
